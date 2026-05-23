@@ -1,0 +1,107 @@
+### Test the Lunch Buddies API
+### Make sure the server is running before executing these requests
+
+### 1. Health Check (No auth required)
+GET http://localhost:3000/health
+
+###
+
+### 2. Get API Documentation (No auth required)
+GET http://localhost:3000/
+
+###
+
+### 3. Get All Users (as Alice)
+GET http://localhost:3000/api/users
+USER_NAME: ajohnson
+USER_EMAIL: alice.johnson@megacorp.com
+
+###
+
+### 4. Get Current User Info (as Alice)
+GET http://localhost:3000/api/users/me
+USER_NAME: ajohnson
+USER_EMAIL: alice.johnson@megacorp.com
+
+###
+
+### 5. Create a booking for Alice on 2026-05-25
+POST http://localhost:3000/api/bookings
+Content-Type: application/json
+USER_NAME: ajohnson
+USER_EMAIL: alice.johnson@megacorp.com
+
+{
+  "date": "2026-05-25"
+}
+
+###
+
+### 6. Create a booking for Bob on 2026-05-26
+POST http://localhost:3000/api/bookings
+Content-Type: application/json
+USER_NAME: bsmith
+USER_EMAIL: bob.smith@megacorp.com
+
+{
+  "date": "2026-05-26"
+}
+
+###
+
+### 7. View Alice's bookings
+GET http://localhost:3000/api/bookings
+USER_NAME: ajohnson
+USER_EMAIL: alice.johnson@megacorp.com
+
+###
+
+### 8. View Bob's bookings
+GET http://localhost:3000/api/bookings
+USER_NAME: bsmith
+USER_EMAIL: bob.smith@megacorp.com
+
+###
+
+### 9. Try to create duplicate booking (should fail with 409)
+POST http://localhost:3000/api/bookings
+Content-Type: application/json
+USER_NAME: ajohnson
+USER_EMAIL: alice.johnson@megacorp.com
+
+{
+  "date": "2026-05-25"
+}
+
+###
+
+### 10. Try to book past date (should fail with 400)
+POST http://localhost:3000/api/bookings
+Content-Type: application/json
+USER_NAME: ajohnson
+USER_EMAIL: alice.johnson@megacorp.com
+
+{
+  "date": "2020-01-01"
+}
+
+###
+
+### 11. Get specific booking (replace :id with actual booking ID)
+GET http://localhost:3000/api/bookings/1
+USER_NAME: ajohnson
+USER_EMAIL: alice.johnson@megacorp.com
+
+###
+
+### 12. Cancel a booking (replace :id with actual booking ID)
+DELETE http://localhost:3000/api/bookings/1
+USER_NAME: ajohnson
+USER_EMAIL: alice.johnson@megacorp.com
+
+###
+
+### 13. Try to access without authentication (should fail with 401)
+GET http://localhost:3000/api/bookings
+
+###
